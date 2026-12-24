@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blando studio preview</title>
+<link rel="stylesheet" href="dawn.css"><link rel="stylesheet" href="blando-studio.css">
+<style>
+:root{color-scheme:light;--font-body-family:Helvetica,Arial,sans-serif;--font-body-style:normal;--font-body-weight:400;--font-body-weight-bold:700;--font-heading-family:Helvetica,Arial,sans-serif;--font-heading-style:normal;--font-heading-weight:700;--font-body-scale:1;--font-heading-scale:1;--page-width:200rem;--color-background:255,255,255;--color-foreground:15,18,34;--gradient-background:#fff;--color-shadow:0,0,0;--color-link:15,18,34;--alpha-link:.9;--duration-default:.4s;--drawer-border-width:0px;--drawer-border-opacity:0;--drawer-shadow-opacity:0;--drawer-shadow-horizontal-offset:0px;--drawer-shadow-vertical-offset:0px;--drawer-shadow-blur-radius:0px;--header-bottom-position:78px}
+*,*::before,*::after{box-sizing:inherit}html{box-sizing:border-box;font-size:62.5%}body{display:block;margin:0;font-family:var(--font-body-family);font-size:1.5rem;color:#0f1222;background:#fff}
+.section-header{position:sticky;top:0;z-index:5}.header{padding:.5rem 1.6rem!important;grid-template-columns:auto 1fr auto!important;grid-template-areas:'navigation heading icons'!important}.header__heading-link{grid-area:heading;justify-self:center;padding:0}.header__heading-logo{height:22px;width:auto}.header__icons{grid-area:icons;justify-self:end}.links{display:none}header-drawer{grid-area:navigation;margin-left:-1.2rem}.menu-drawer-container{display:flex}.menu-drawer{background:#fff;height:calc(100vh - 100%)}.menu-drawer__menu,.links{list-style:none;margin:0;padding:0}.menu-drawer__menu-item{font-size:1.9rem;color:#0f1222}
+@media(min-width:990px){.header{padding:.5rem 4rem!important;grid-template-columns:1fr auto 1fr!important;grid-template-areas:'heading navigation icons'!important}.header__heading-link{justify-self:start}.links{display:flex;grid-area:navigation;gap:2rem}.links a{color:inherit;text-decoration:none;font-size:1.5rem}.links a:hover{text-decoration:underline;text-underline-offset:.4rem}header-drawer{display:none}}
+.pv{position:fixed;z-index:9;bottom:1.2rem;left:1.2rem;display:flex;background:#fff;border-radius:99rem;overflow:hidden;box-shadow:0 .3rem 2rem rgb(0 0 0/.3)}.pv a{padding:1rem 1.6rem;color:#0f1222;text-decoration:none;white-space:nowrap;font-size:1.3rem}.pv a[aria-current]{background:#0f1222;color:#fff}@media(max-width:749px){.pv{position:static;border-radius:0;box-shadow:none;justify-content:center}}
+.header__icon--cart{position:relative;cursor:pointer}.header__icon--search{cursor:pointer}.bub{position:absolute;right:.2rem;bottom:.6rem;min-width:1.7rem;height:1.7rem!important;border-radius:9rem;background:#8a1220;color:#fff;font-size:1rem;line-height:1.7rem;text-align:center}.bub[hidden]{display:none}.pv-t{position:fixed;z-index:20;left:50%;bottom:7rem;transform:translate(-50%,2rem);padding:1.2rem 2rem;border-radius:.6rem;background:#0f1222;color:#fff;font-size:1.4rem;opacity:0;pointer-events:none;transition:.3s;width:max-content;max-width:90vw;text-align:center}.pv-t.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body class="gradient">
+<nav class="pv" aria-label="Preview pages"><a href="#home">Homepage</a><a href="#c/all">All products</a><a href="#p/kyra-dress-sand-paprika">Product page</a></nav>
+<section class="shopify-section"><div class="bs bs-ticker" style="--bs-bg: #8a1220; --bs-speed: 45s;">
+    <div class="bs-ticker__track"><ul ><li >Free shipping over $99</li><li >10% off with code NEW10</li><li >30-day returns</li><li >Ships in 1–2 business days</li><li aria-hidden="true">Free shipping over $99</li><li aria-hidden="true">10% off with code NEW10</li><li aria-hidden="true">30-day returns</li><li aria-hidden="true">Ships in 1–2 business days</li><li aria-hidden="true">Free shipping over $99</li><li aria-hidden="true">10% off with code NEW10</li><li aria-hidden="true">30-day returns</li><li aria-hidden="true">Ships in 1–2 business days</li><li aria-hidden="true">Free shipping over $99</li><li aria-hidden="true">10% off with code NEW10</li><li aria-hidden="true">30-day returns</li><li aria-hidden="true">Ships in 1–2 business days</li></ul><ul aria-hidden="true"><li >Free shipping over $99</li><li >10% off with code NEW10</li><li >30-day returns</li><li >Ships in 1–2 business days</li><li aria-hidden="true">Free shipping over $99</li><li aria-hidden="true">10% off with code NEW10</li><li aria-hidden="true">30-day returns</li><li aria-hidden="true">Ships in 1–2 business days</li><li aria-hidden="true">Free shipping over $99</li><li aria-hidden="true">10% off with code NEW10</li><li aria-hidden="true">30-day returns</li><li aria-hidden="true">Ships in 1–2 business days</li><li aria-hidden="true">Free shipping over $99</li><li aria-hidden="true">10% off with code NEW10</li><li aria-hidden="true">30-day returns</li><li aria-hidden="true">Ships in 1–2 business days</li></ul></div>
+  </div></section>
+<div class="shopify-section section-header"><div class="header-wrapper"><header class="header header--middle-left header--has-menu page-width">
+<header-drawer><details id="dr" class="menu-drawer-container"><summary class="header__icon header__icon--menu header__icon--summary link" aria-label="Menu"><span><svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-hamburger" viewBox="0 0 18 16"><path fill="currentColor" d="M1 .5a.5.5 0 1 0 0 1h15.71a.5.5 0 0 0 0-1zM.5 8a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1A.5.5 0 0 1 .5 8m0 7a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-close" viewBox="0 0 18 17"><path fill="currentColor" d="M.865 15.978a.5.5 0 0 0 .707.707l7.433-7.431 7.579 7.282a.501.501 0 0 0 .846-.37.5.5 0 0 0-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 1 0-.707-.708L8.991 7.853 1.413.573a.5.5 0 1 0-.693.72l7.563 7.268z"/></svg>
+</span></summary><div id="menu-drawer" class="menu-drawer"><div class="menu-drawer__inner-container"><div class="menu-drawer__navigation-container"><nav class="menu-drawer__navigation"><ul class="menu-drawer__menu"><li><a href="#c/new-arrivals" class="menu-drawer__menu-item list-menu__item link link--text">New arrivals</a></li><li><a href="#c/dresses" class="menu-drawer__menu-item list-menu__item link link--text">Dresses</a></li><li><a href="#c/all-new-pj-set" class="menu-drawer__menu-item list-menu__item link link--text">Lounge wear</a></li><li><a href="#c/jackets" class="menu-drawer__menu-item list-menu__item link link--text">Jackets</a></li><li><a href="#c/tote-bags" class="menu-drawer__menu-item list-menu__item link link--text">Tote bags</a></li><li><a href="#x" class="menu-drawer__menu-item list-menu__item link link--text">Our story</a></li></ul></nav></div></div></div></details></header-drawer>
+<a href="#home" class="header__heading-link link"><img class="header__heading-logo" src="photos-2/logo.png" alt="Blando"></a>
+<ul class="links"><li><a href="#c/new-arrivals">New arrivals</a></li><li><a href="#c/dresses">Dresses</a></li><li><a href="#c/all-new-pj-set">Lounge wear</a></li><li><a href="#c/jackets">Jackets</a></li><li><a href="#c/tote-bags">Tote bags</a></li><li><a href="#x">Our story</a></li></ul>
+<div class="header__icons"><span class="header__icon header__icon--search"><span class="svg-wrapper"><svg fill="none" class="icon icon-search" viewBox="0 0 18 19"><path fill="currentColor" fill-rule="evenodd" d="M11.03 11.68A5.784 5.784 0 1 1 2.85 3.5a5.784 5.784 0 0 1 8.18 8.18m.26 1.12a6.78 6.78 0 1 1 .72-.7l5.4 5.4a.5.5 0 1 1-.71.7z" clip-rule="evenodd"/></svg>
+</span></span><span class="header__icon header__icon--cart"><span class="svg-wrapper"><svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-cart-empty" viewBox="0 0 40 40"><path fill="currentColor" fill-rule="evenodd" d="M15.75 11.8h-3.16l-.77 11.6a5 5 0 0 0 4.99 5.34h7.38a5 5 0 0 0 4.99-5.33L28.4 11.8zm0 1h-2.22l-.71 10.67a4 4 0 0 0 3.99 4.27h7.38a4 4 0 0 0 4-4.27l-.72-10.67h-2.22v.63a4.75 4.75 0 1 1-9.5 0zm8.5 0h-7.5v.63a3.75 3.75 0 1 0 7.5 0z"/></svg>
+</span><span class="bub" hidden></span></span></div>
+</header></div></div>
+<main id="MainContent"><section class="shopify-section">
+
+<bs-hero class="bs bs-hero bs-hero--under-header" style="--bs-time: 5s;" role="region" aria-roledescription="carousel" aria-label="Highlights">
+  <div class="bs-hero__track"><div class="bs-hero__slide" >
+        <div class="bs-hero__pics">
+          <div><img src="photos-2/p2.jpg" alt="Kyra Dress - Sand &amp; Paprika" loading="eager" style="object-position:62% 25%">
+</div><div><img src="photos-2/side.jpg" alt="Kyra Dress - Sand &amp; Paprika" loading="lazy" style="object-position:62% 25%">
+</div></div>
+        <div class="bs-hero__text">
+          <h2>New prints.
+Easy days.</h2><p>Cotton maxi dresses made to move with you.</p></div>
+      </div><div class="bs-hero__slide" >
+        <div class="bs-hero__pics">
+          <div><img src="photos-2/h1.jpg" alt="Coco Jacket – Verdant Flora" loading="lazy" style="object-position:62% 25%">
+</div><div><img src="photos-1/back.jpg" alt="Coco Jacket – Verdant Flora" loading="lazy" style="object-position:62% 25%">
+</div></div>
+        <div class="bs-hero__text">
+          <h2>One jacket.
+Two prints.</h2><p>Quilted cotton that turns inside out.</p></div>
+      </div><div class="bs-hero__slide" >
+        <div class="bs-hero__pics">
+          <div><img src="photos-2/pj1.jpg" alt="Luna PJ Set Alizarian Red" loading="lazy" style="object-position:62% 25%">
+</div><div><img src="photos-2/pj2.jpg" alt="Luna PJ Set Indigo Floret" loading="lazy" style="object-position:62% 25%">
+</div></div>
+        <div class="bs-hero__text">
+          <h2>Slow mornings.
+Long weekends.</h2><p>Relaxed cotton PJ sets in block-print patterns.</p></div>
+      </div></div>
+  <div class="bs-hero__over">
+    <div class="bs-hero__btns"><a class="bs-glass" href="#c/new-arrivals"><span class="bs-roll"><span>Shop new in</span><span aria-hidden="true">Shop new in</span></span></a><a class="bs-glass" href="#x"><span class="bs-roll"><span>Our story</span><span aria-hidden="true">Our story</span></span></a></div><div class="bs-bars"><button type="button" aria-label="Show slide 1"><span><i></i></span></button><button type="button" aria-label="Show slide 2"><span><i></i></span></button><button type="button" aria-label="Show slide 3"><span><i></i></span></button></div></div>
+</bs-hero>
+
+</section><section class="shopify-section"><div class="bs bs-list">
+  <div class="bs-list__head">
+    <h2>New arrivals</h2><a class="bs-view" href="#c/new-arrivals">View all<span class="visually-hidden"> New arrivals</span></a></div><ul class="bs-grid" style="--bs-cols: 5;"><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/kyra-dress-sand-paprika" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/k1.jpg" alt="" loading="lazy" ><img src="photos-2/k2.jpg" alt="" loading="lazy" ><img src="photos-2/p2.jpg" alt="" loading="lazy" ><img src="photos-2/side.jpg" alt="" loading="lazy" ><img src="photos-2/k5.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Kyra Dress - Sand &amp; Paprika"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Kyra Dress - Sand &amp; Paprika"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="1" aria-label="Add size S to cart" >S</button><button type="button" data-add="2" aria-label="Add size M to cart" >M</button><button type="button" data-add="3" aria-label="Add size L to cart" >L</button><button type="button" data-add="4" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="5" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="6" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/kyra-dress-sand-paprika">
+    <strong>Kyra Dress - Sand &amp; Paprika</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/kyra-dress-blueberry-oat" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/kyra-dress-blueberry-oat.jpg" alt="" loading="lazy" ><img src="photos-2/kyra-dress-blueberry-oat-2.jpg" alt="" loading="lazy" ><img src="photos-2/kyra-dress-blueberry-oat-3.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Kyra Dress - Blueberry Oat"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Kyra Dress - Blueberry Oat"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="7" aria-label="Add size S to cart" >S</button><button type="button" data-add="8" aria-label="Add size M to cart" >M</button><button type="button" data-add="9" aria-label="Add size L to cart" >L</button><button type="button" data-add="10" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="11" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="12" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/kyra-dress-blueberry-oat">
+    <strong>Kyra Dress - Blueberry Oat</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/kyra-dress-vanilla-berry" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/kyra-dress-vanilla-berry.jpg" alt="" loading="lazy" ><img src="photos-2/kyra-dress-vanilla-berry-2.jpg" alt="" loading="lazy" ><img src="photos-2/kyra-dress-vanilla-berry-3.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Kyra Dress - Vanilla Berry"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Kyra Dress - Vanilla Berry"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="13" aria-label="Add size S to cart" >S</button><button type="button" data-add="14" aria-label="Add size M to cart" >M</button><button type="button" data-add="15" aria-label="Add size L to cart" >L</button><button type="button" data-add="16" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="17" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="18" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/kyra-dress-vanilla-berry">
+    <strong>Kyra Dress - Vanilla Berry</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/kyra-dress-damson-ivory" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/kyra-dress-damson-ivory.jpg" alt="" loading="lazy" ><img src="photos-2/kyra-dress-damson-ivory-2.jpg" alt="" loading="lazy" ><img src="photos-2/kyra-dress-damson-ivory-3.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Kyra Dress - Damson &amp; Ivory"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Kyra Dress - Damson &amp; Ivory"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="19" aria-label="Add size S to cart" >S</button><button type="button" data-add="20" aria-label="Add size M to cart" >M</button><button type="button" data-add="21" aria-label="Add size L to cart" >L</button><button type="button" data-add="22" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="23" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="24" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/kyra-dress-damson-ivory">
+    <strong>Kyra Dress - Damson &amp; Ivory</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/florina-dress-crimson-flora" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/florina-dress-crimson-flora.jpg" alt="" loading="lazy" ><img src="photos-1/florina-dress-crimson-flora-2.jpg" alt="" loading="lazy" ><img src="photos-1/florina-dress-crimson-flora-3.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Florina Dress - Crimson Flora"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Florina Dress - Crimson Flora"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="25" aria-label="Add size S to cart" >S</button><button type="button" data-add="26" aria-label="Add size M to cart" >M</button><button type="button" data-add="27" aria-label="Add size L to cart" >L</button><button type="button" data-add="28" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="29" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="30" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/florina-dress-crimson-flora">
+    <strong>Florina Dress - Crimson Flora</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/florina-dress-calico-print" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/florina-dress-calico-print.jpg" alt="" loading="lazy" ><img src="photos-1/florina-dress-calico-print-2.jpg" alt="" loading="lazy" ><img src="photos-1/florina-dress-calico-print-3.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Florina Dress - Calico print"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Florina Dress - Calico print"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="31" aria-label="Add size S to cart" >S</button><button type="button" data-add="32" aria-label="Add size M to cart" >M</button><button type="button" data-add="33" aria-label="Add size L to cart" >L</button><button type="button" data-add="34" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="35" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="36" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/florina-dress-calico-print">
+    <strong>Florina Dress - Calico print</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/florina-dress-toasted-cream-floral" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/florina-dress-toasted-cream-floral.jpg" alt="" loading="lazy" ><img src="photos-1/florina-dress-toasted-cream-floral-2.jpg" alt="" loading="lazy" ><img src="photos-1/florina-dress-toasted-cream-floral-3.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Florina Dress - Toasted Cream Floral"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Florina Dress - Toasted Cream Floral"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="37" aria-label="Add size S to cart" >S</button><button type="button" data-add="38" aria-label="Add size M to cart" >M</button><button type="button" data-add="39" aria-label="Add size L to cart" >L</button><button type="button" data-add="40" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="41" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="42" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/florina-dress-toasted-cream-floral">
+    <strong>Florina Dress - Toasted Cream Floral</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/noor-dress-barisa-crimson" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/noor-dress-barisa-crimson.jpg" alt="" loading="lazy" ><img src="photos-2/noor-dress-barisa-crimson-2.jpg" alt="" loading="lazy" ><img src="photos-2/noor-dress-barisa-crimson-3.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Noor Dress - Barisa Crimson"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Noor Dress - Barisa Crimson"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="43" aria-label="Add size S to cart" >S</button><button type="button" data-add="44" aria-label="Add size M to cart" >M</button><button type="button" data-add="45" aria-label="Add size L to cart" >L</button><button type="button" data-add="46" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="47" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="48" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/noor-dress-barisa-crimson">
+    <strong>Noor Dress - Barisa Crimson</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/noor-dress-ocean-breeze" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/noor-dress-ocean-breeze.jpg" alt="" loading="lazy" ><img src="photos-2/noor-dress-ocean-breeze-2.jpg" alt="" loading="lazy" ><img src="photos-2/noor-dress-ocean-breeze-3.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Noor Dress - Ocean breeze"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Noor Dress - Ocean breeze"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="49" aria-label="Add size S to cart" >S</button><button type="button" data-add="50" aria-label="Add size M to cart" >M</button><button type="button" data-add="51" aria-label="Add size L to cart" >L</button><button type="button" data-add="52" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="53" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="54" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/noor-dress-ocean-breeze">
+    <strong>Noor Dress - Ocean breeze</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/noor-dress-celadon-blossom" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/noor-dress-celadon-blossom.jpg" alt="" loading="lazy" ><img src="photos-2/noor-dress-celadon-blossom-2.jpg" alt="" loading="lazy" ><img src="photos-2/noor-dress-celadon-blossom-3.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Noor Dress - Celadon Blossom"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Noor Dress - Celadon Blossom"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="55" aria-label="Add size S to cart" >S</button><button type="button" data-add="56" aria-label="Add size M to cart" >M</button><button type="button" data-add="57" aria-label="Add size L to cart" >L</button><button type="button" data-add="58" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="59" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="60" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/noor-dress-celadon-blossom">
+    <strong>Noor Dress - Celadon Blossom</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/kuhu-dress-peacock-blue" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/kuhu-dress-peacock-blue.jpg" alt="" loading="lazy" ><img src="photos-2/kuhu-dress-peacock-blue-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Kuhu Dress - Peacock Blue"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Kuhu Dress - Peacock Blue"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="61" aria-label="Add size S to cart" >S</button><button type="button" data-add="62" aria-label="Add size M to cart" >M</button><button type="button" data-add="63" aria-label="Add size L to cart" >L</button><button type="button" data-add="64" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="65" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="66" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/kuhu-dress-peacock-blue">
+    <strong>Kuhu Dress - Peacock Blue</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/kuhu-dress-fern-green" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/kuhu-dress-fern-green.jpg" alt="" loading="lazy" ><img src="photos-2/kuhu-dress-fern-green-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Kuhu Dress - Fern Green"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Kuhu Dress - Fern Green"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="67" aria-label="Add size S to cart" >S</button><button type="button" data-add="68" aria-label="Add size M to cart" >M</button><button type="button" data-add="69" aria-label="Add size L to cart" >L</button><button type="button" data-add="70" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="71" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="72" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/kuhu-dress-fern-green">
+    <strong>Kuhu Dress - Fern Green</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/kuhu-dress-lavender-haze" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/kuhu-dress-lavender-haze.jpg" alt="" loading="lazy" ><img src="photos-2/kuhu-dress-lavender-haze-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Kuhu Dress - Lavender Haze"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Kuhu Dress - Lavender Haze"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="73" aria-label="Add size S to cart" >S</button><button type="button" data-add="74" aria-label="Add size M to cart" >M</button><button type="button" data-add="75" aria-label="Add size L to cart" >L</button><button type="button" data-add="76" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="77" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="78" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/kuhu-dress-lavender-haze">
+    <strong>Kuhu Dress - Lavender Haze</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/amara-dress-madder-red" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/amara-dress-madder-red.jpg" alt="" loading="lazy" ><img src="photos-1/amara-dress-madder-red-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Amara Dress - Madder Red"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Amara Dress - Madder Red"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="79" aria-label="Add size S to cart" >S</button><button type="button" data-add="80" aria-label="Add size M to cart" >M</button><button type="button" data-add="81" aria-label="Add size L to cart" >L</button><button type="button" data-add="82" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="83" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="84" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/amara-dress-madder-red">
+    <strong>Amara Dress - Madder Red</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/amara-dress-calico-print" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/amara-dress-calico-print.jpg" alt="" loading="lazy" ><img src="photos-1/amara-dress-calico-print-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Amara Dress - Calico Print"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Amara Dress - Calico Print"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="85" aria-label="Add size S to cart" >S</button><button type="button" data-add="86" aria-label="Add size M to cart" >M</button><button type="button" data-add="87" aria-label="Add size L to cart" >L</button><button type="button" data-add="88" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="89" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="90" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/amara-dress-calico-print">
+    <strong>Amara Dress - Calico Print</strong>
+    $120</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li></ul></div>
+
+</section><section class="shopify-section">
+
+<div class="bs bs-list">
+  <div class="bs-list__head">
+    <h2>See it move</h2><a class="bs-view" href="#c/dresses">Shop dresses</a></div>
+  <bs-rail class="bs-railbox" style="display: block">
+    <ul class="bs-rail bs-vids"><li >
+          <bs-video class="bs-vid"><video src="video/1.mp4" poster="video/1.jpg" muted loop playsinline preload="none"></video>
+              <button class="bs-vid__btn" type="button" aria-label="Play or pause video of Amala Dress Teal Midnight"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="bs-vid__pause" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="bs-vid__play" d="M7 4l9 6-9 6z"/></svg></button><a class="bs-vid__info" href="#p/amala-dress-teal-midnight"><strong>Amala Dress Teal Midnight</strong><span>$90 <s>$120</s></span></a></bs-video>
+        </li><li >
+          <bs-video class="bs-vid"><video src="video/2.mp4" poster="video/2.jpg" muted loop playsinline preload="none"></video>
+              <button class="bs-vid__btn" type="button" aria-label="Play or pause video of Vora Dress Warm Sand"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="bs-vid__pause" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="bs-vid__play" d="M7 4l9 6-9 6z"/></svg></button><a class="bs-vid__info" href="#p/vora-dress-apricot-floral"><strong>Vora Dress Warm Sand</strong><span>$90 <s>$120</s></span></a></bs-video>
+        </li><li >
+          <bs-video class="bs-vid"><video src="video/3.mp4" poster="video/3.jpg" muted loop playsinline preload="none"></video>
+              <button class="bs-vid__btn" type="button" aria-label="Play or pause video of Vanya Dress Boho Botanical"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="bs-vid__pause" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="bs-vid__play" d="M7 4l9 6-9 6z"/></svg></button><a class="bs-vid__info" href="#p/vanya-dress-boho-botanical"><strong>Vanya Dress Boho Botanical</strong><span>$90 <s>$120</s></span></a></bs-video>
+        </li><li >
+          <bs-video class="bs-vid"><video src="video/4.mp4" poster="video/4.jpg" muted loop playsinline preload="none"></video>
+              <button class="bs-vid__btn" type="button" aria-label="Play or pause video of Paloma Dress Rose Vine"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="bs-vid__pause" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="bs-vid__play" d="M7 4l9 6-9 6z"/></svg></button><a class="bs-vid__info" href="#p/paloma-dress-rose-vine"><strong>Paloma Dress Rose Vine</strong><span>$82.50 <s>$110</s></span></a></bs-video>
+        </li><li >
+          <bs-video class="bs-vid"><video src="video/5.mp4" poster="video/5.jpg" muted loop playsinline preload="none"></video>
+              <button class="bs-vid__btn" type="button" aria-label="Play or pause video of Adhara Dress Mustard Paisley"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="bs-vid__pause" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="bs-vid__play" d="M7 4l9 6-9 6z"/></svg></button><a class="bs-vid__info" href="#p/adhara-dress-mustard-paisley"><strong>Adhara Dress Mustard Paisley</strong><span>$82.50 <s>$110</s></span></a></bs-video>
+        </li><li >
+          <bs-video class="bs-vid"><video src="video/6.mp4" poster="video/6.jpg" muted loop playsinline preload="none"></video>
+              <button class="bs-vid__btn" type="button" aria-label="Play or pause video of Tera Short PJ Set Alizarin Red"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="bs-vid__pause" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="bs-vid__play" d="M7 4l9 6-9 6z"/></svg></button><a class="bs-vid__info" href="#p/tera-short-pj-set-alizarin-red"><strong>Tera Short PJ Set Alizarin Red</strong><span>$56.25 <s>$75</s></span></a></bs-video>
+        </li><li >
+          <bs-video class="bs-vid"><video src="video/7.mp4" poster="video/7.jpg" muted loop playsinline preload="none"></video>
+              <button class="bs-vid__btn" type="button" aria-label="Play or pause video of Marcella Dress Toasted Almond"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="bs-vid__pause" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="bs-vid__play" d="M7 4l9 6-9 6z"/></svg></button><a class="bs-vid__info" href="#p/marcella-dress-toasted-almond"><strong>Marcella Dress Toasted Almond</strong><span>$90 <s>$120</s></span></a></bs-video>
+        </li></ul>
+    <button class="bs-next bs-next--prev" type="button" aria-label="Previous videos" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+    <button class="bs-next" type="button" aria-label="More videos" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+  </bs-rail>
+</div>
+
+</section><section class="shopify-section"><div class="bs bs-list">
+  <div class="bs-list__head">
+    <h2>Reversible jackets</h2><a class="bs-view" href="#c/quilted-jackets">View all<span class="visually-hidden"> Reversible jackets</span></a></div><bs-rail class="bs-railbox" style="display: block">
+      <ul class="bs-rail"><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/coco-jacket-berry-blush" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/coco-jacket-berry-blush.jpg" alt="" loading="lazy" ><img src="photos-1/coco-jacket-berry-blush-2.jpg" alt="" loading="lazy" ><img src="photos-1/coco-jacket-berry-blush-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Coco Jacket – Berry Blush"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Coco Jacket – Berry Blush"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="217" aria-label="Add Coco Jacket – Berry Blush to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/coco-jacket-berry-blush">
+    <strong>Coco Jacket – Berry Blush</strong>
+    $150 <s><span class="visually-hidden">Regular price </span>$200</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/coco-jacket-verdant-flora" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/coco-jacket-verdant-flora.jpg" alt="" loading="lazy" ><img src="photos-1/coco-jacket-verdant-flora-2.jpg" alt="" loading="lazy" ><img src="photos-1/coco-jacket-verdant-flora-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Coco Jacket – Verdant Flora"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Coco Jacket – Verdant Flora"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="218" aria-label="Add Coco Jacket – Verdant Flora to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/coco-jacket-verdant-flora">
+    <strong>Coco Jacket – Verdant Flora</strong>
+    $150 <s><span class="visually-hidden">Regular price </span>$200</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/coco-jacket-vanilla-berry" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/coco-jacket-vanilla-berry.jpg" alt="" loading="lazy" ><img src="photos-1/coco-jacket-vanilla-berry-2.jpg" alt="" loading="lazy" ><img src="photos-1/coco-jacket-vanilla-berry-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Coco Jacket – Vanilla Berry"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Coco Jacket – Vanilla Berry"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="219" aria-label="Add Coco Jacket – Vanilla Berry to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/coco-jacket-vanilla-berry">
+    <strong>Coco Jacket – Vanilla Berry</strong>
+    $150 <s><span class="visually-hidden">Regular price </span>$200</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/coco-jacket-lilac-mist" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/coco-jacket-lilac-mist.jpg" alt="" loading="lazy" ><img src="photos-1/coco-jacket-lilac-mist-2.jpg" alt="" loading="lazy" ><img src="photos-1/coco-jacket-lilac-mist-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Coco Jacket – Lilac Mist"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Coco Jacket – Lilac Mist"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="220" aria-label="Add Coco Jacket – Lilac Mist to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/coco-jacket-lilac-mist">
+    <strong>Coco Jacket – Lilac Mist</strong>
+    $150 <s><span class="visually-hidden">Regular price </span>$200</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/eren-jacket-crimson-garden" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/eren-jacket-crimson-garden.jpg" alt="" loading="lazy" ><img src="photos-1/eren-jacket-crimson-garden-2.jpg" alt="" loading="lazy" ><img src="photos-1/eren-jacket-crimson-garden-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Eren Jacket – Crimson Garden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Eren Jacket – Crimson Garden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="221" aria-label="Add Eren Jacket – Crimson Garden to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/eren-jacket-crimson-garden">
+    <strong>Eren Jacket – Crimson Garden</strong>
+    $150 <s><span class="visually-hidden">Regular price </span>$200</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/eren-jacket-aqua-rose" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/eren-jacket-aqua-rose.jpg" alt="" loading="lazy" ><img src="photos-1/eren-jacket-aqua-rose-2.jpg" alt="" loading="lazy" ><img src="photos-1/eren-jacket-aqua-rose-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Eren Jacket – Aqua Rose"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Eren Jacket – Aqua Rose"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="222" aria-label="Add Eren Jacket – Aqua Rose to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/eren-jacket-aqua-rose">
+    <strong>Eren Jacket – Aqua Rose</strong>
+    $150 <s><span class="visually-hidden">Regular price </span>$200</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/eren-jacket-lavender-teal-garden" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/eren-jacket-lavender-teal-garden.jpg" alt="" loading="lazy" ><img src="photos-1/eren-jacket-lavender-teal-garden-2.jpg" alt="" loading="lazy" ><img src="photos-1/eren-jacket-lavender-teal-garden-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Eren Jacket – Lavender &amp; teal Garden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Eren Jacket – Lavender &amp; teal Garden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="223" aria-label="Add Eren Jacket – Lavender &amp; teal Garden to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/eren-jacket-lavender-teal-garden">
+    <strong>Eren Jacket – Lavender &amp; teal Garden</strong>
+    $150 <s><span class="visually-hidden">Regular price </span>$200</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/eren-jacket-amber-bloom" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/eren-jacket-amber-bloom.jpg" alt="" loading="lazy" ><img src="photos-1/eren-jacket-amber-bloom-2.jpg" alt="" loading="lazy" ><img src="photos-1/eren-jacket-amber-bloom-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Eren Jacket – Amber Bloom"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Eren Jacket – Amber Bloom"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="224" aria-label="Add Eren Jacket – Amber Bloom to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/eren-jacket-amber-bloom">
+    <strong>Eren Jacket – Amber Bloom</strong>
+    $150 <s><span class="visually-hidden">Regular price </span>$200</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li></ul>
+      <button class="bs-next bs-next--prev" type="button" aria-label="Previous products" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+      <button class="bs-next" type="button" aria-label="More products" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+    </bs-rail></div>
+
+</section><section class="shopify-section"><div class="bs bs-promo">
+  <div class="bs-cover"><img src="photos-1/L-paloma-dress-saffron-earth.jpg" alt="Paloma Dress Saffron Earth" loading="lazy" style="object-position:62% 25%">
+</div>
+  <div class="bs-promo__text">
+    <h2 data-words>Find your print</h2><p data-words>Dresses made for warm days</p><a class="bs-glass" href="#c/dresses"><span class="bs-roll"><span>Shop dresses</span><span aria-hidden="true">Shop dresses</span></span></a></div>
+</div>
+
+</section><section class="shopify-section"><div class="bs bs-list">
+  <div class="bs-list__head">
+    <h2>PJ sets</h2><a class="bs-view" href="#c/all-new-pj-set">View all<span class="visually-hidden"> PJ sets</span></a></div><bs-rail class="bs-railbox" style="display: block">
+      <ul class="bs-rail"><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/luna-pj-set-alizarian-red" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/luna-pj-set-alizarian-red.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-alizarian-red-2.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-alizarian-red-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Luna PJ Set Alizarian Red"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Luna PJ Set Alizarian Red"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="233" aria-label="Add size S to cart" >S</button><button type="button" data-add="234" aria-label="Add size M to cart" >M</button><button type="button" data-add="235" aria-label="Add size L to cart" >L</button><button type="button" data-add="236" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="237" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="238" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/luna-pj-set-alizarian-red">
+    <strong>Luna PJ Set Alizarian Red</strong>
+    $63.75 <s><span class="visually-hidden">Regular price </span>$85</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/luna-pj-set-spring-vine" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/luna-pj-set-spring-vine.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-spring-vine-2.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-spring-vine-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Luna PJ Set Spring Vine"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Luna PJ Set Spring Vine"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="239" aria-label="Add size S to cart" >S</button><button type="button" data-add="240" aria-label="Add size M to cart" >M</button><button type="button" data-add="241" aria-label="Add size L to cart" >L</button><button type="button" data-add="242" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="243" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="244" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/luna-pj-set-spring-vine">
+    <strong>Luna PJ Set Spring Vine</strong>
+    $63.75 <s><span class="visually-hidden">Regular price </span>$85</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/luna-pj-set-spring-garden" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/luna-pj-set-spring-garden.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-spring-garden-2.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-spring-garden-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Luna PJ Set Spring Garden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Luna PJ Set Spring Garden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="245" aria-label="Add size S to cart" >S</button><button type="button" data-add="246" aria-label="Add size M to cart" >M</button><button type="button" data-add="247" aria-label="Add size L to cart" >L</button><button type="button" data-add="248" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="249" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="250" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/luna-pj-set-spring-garden">
+    <strong>Luna PJ Set Spring Garden</strong>
+    $63.75 <s><span class="visually-hidden">Regular price </span>$85</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/luna-pj-set-periwinkle-blue" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/luna-pj-set-periwinkle-blue.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-periwinkle-blue-2.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-periwinkle-blue-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Luna PJ Set Periwinkle Blue"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Luna PJ Set Periwinkle Blue"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="251" aria-label="Add size S to cart" >S</button><button type="button" data-add="252" aria-label="Add size M to cart" >M</button><button type="button" data-add="253" aria-label="Add size L to cart" >L</button><button type="button" data-add="254" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="255" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="256" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/luna-pj-set-periwinkle-blue">
+    <strong>Luna PJ Set Periwinkle Blue</strong>
+    $63.75 <s><span class="visually-hidden">Regular price </span>$85</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/luna-pj-set-indigo-floret" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/luna-pj-set-indigo-floret.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-indigo-floret-2.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-indigo-floret-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Luna PJ Set Indigo Floret"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Luna PJ Set Indigo Floret"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="257" aria-label="Add size S to cart" >S</button><button type="button" data-add="258" aria-label="Add size M to cart" >M</button><button type="button" data-add="259" aria-label="Add size L to cart" >L</button><button type="button" data-add="260" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="261" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="262" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/luna-pj-set-indigo-floret">
+    <strong>Luna PJ Set Indigo Floret</strong>
+    $63.75 <s><span class="visually-hidden">Regular price </span>$85</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/luna-pj-set-blue-jasmine" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/luna-pj-set-blue-jasmine.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-blue-jasmine-2.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-blue-jasmine-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Luna PJ Set Blue Jasmine"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Luna PJ Set Blue Jasmine"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="263" aria-label="Add size S to cart" >S</button><button type="button" data-add="264" aria-label="Add size M to cart" >M</button><button type="button" data-add="265" aria-label="Add size L to cart" >L</button><button type="button" data-add="266" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="267" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="268" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/luna-pj-set-blue-jasmine">
+    <strong>Luna PJ Set Blue Jasmine</strong>
+    $63.75 <s><span class="visually-hidden">Regular price </span>$85</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/luna-pj-set-vintage-madder" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/luna-pj-set-vintage-madder.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-vintage-madder-2.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-vintage-madder-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Luna PJ Set Vintage Madder"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Luna PJ Set Vintage Madder"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="269" aria-label="Add size S to cart" >S</button><button type="button" data-add="270" aria-label="Add size M to cart" >M</button><button type="button" data-add="271" aria-label="Add size L to cart" >L</button><button type="button" data-add="272" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="273" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="274" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/luna-pj-set-vintage-madder">
+    <strong>Luna PJ Set Vintage Madder</strong>
+    $63.75 <s><span class="visually-hidden">Regular price </span>$85</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/luna-pj-set-vintage-chintz" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/luna-pj-set-vintage-chintz.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-vintage-chintz-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Luna PJ Set Vintage Chintz"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Luna PJ Set Vintage Chintz"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="275" aria-label="Add size S to cart" >S</button><button type="button" data-add="276" aria-label="Add size M to cart" >M</button><button type="button" data-add="277" aria-label="Add size L to cart" >L</button><button type="button" data-add="278" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="279" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="280" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/luna-pj-set-vintage-chintz">
+    <strong>Luna PJ Set Vintage Chintz</strong>
+    $63.75 <s><span class="visually-hidden">Regular price </span>$85</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/luna-pj-set-iranian-floral" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-2/luna-pj-set-iranian-floral.jpg" alt="" loading="lazy" ><img src="photos-2/luna-pj-set-iranian-floral-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Luna PJ Set Iranian floral"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Luna PJ Set Iranian floral"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="281" aria-label="Add size S to cart" >S</button><button type="button" data-add="282" aria-label="Add size M to cart" >M</button><button type="button" data-add="283" aria-label="Add size L to cart" >L</button><button type="button" data-add="284" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="285" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="286" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/luna-pj-set-iranian-floral">
+    <strong>Luna PJ Set Iranian floral</strong>
+    $63.75 <s><span class="visually-hidden">Regular price </span>$85</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/tera-short-pj-set-blue-jasmine" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/tera-short-pj-set-blue-jasmine.jpg" alt="" loading="lazy" ><img src="photos-3/tera-short-pj-set-blue-jasmine-2.jpg" alt="" loading="lazy" ><img src="photos-3/tera-short-pj-set-blue-jasmine-3.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Tera Short PJ Set Blue Jasmine"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Tera Short PJ Set Blue Jasmine"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="287" aria-label="Add size S to cart" >S</button><button type="button" data-add="288" aria-label="Add size M to cart" >M</button><button type="button" data-add="289" aria-label="Add size L to cart" >L</button><button type="button" data-add="290" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="291" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="292" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/tera-short-pj-set-blue-jasmine">
+    <strong>Tera Short PJ Set Blue Jasmine</strong>
+    $56.25 <s><span class="visually-hidden">Regular price </span>$75</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/tera-short-pj-set-alizarin-red" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/tera-short-pj-set-alizarin-red.jpg" alt="" loading="lazy" ><img src="photos-2/tera-short-pj-set-alizarin-red-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Tera Short PJ Set Alizarin Red"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Tera Short PJ Set Alizarin Red"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="293" aria-label="Add size S to cart" >S</button><button type="button" data-add="294" aria-label="Add size M to cart" >M</button><button type="button" data-add="295" aria-label="Add size L to cart" >L</button><button type="button" data-add="296" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="297" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="298" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/tera-short-pj-set-alizarin-red">
+    <strong>Tera Short PJ Set Alizarin Red</strong>
+    $56.25 <s><span class="visually-hidden">Regular price </span>$75</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/tera-short-pj-set-spring-vine" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/tera-short-pj-set-spring-vine.jpg" alt="" loading="lazy" ><img src="photos-3/tera-short-pj-set-spring-vine-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Tera Short PJ Set Spring Vine"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Tera Short PJ Set Spring Vine"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="299" aria-label="Add size S to cart" >S</button><button type="button" data-add="300" aria-label="Add size M to cart" >M</button><button type="button" data-add="301" aria-label="Add size L to cart" >L</button><button type="button" data-add="302" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="303" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="304" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/tera-short-pj-set-spring-vine">
+    <strong>Tera Short PJ Set Spring Vine</strong>
+    $56.25 <s><span class="visually-hidden">Regular price </span>$75</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/tera-short-pj-set-vintage-madder" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/tera-short-pj-set-vintage-madder.jpg" alt="" loading="lazy" ><img src="photos-3/tera-short-pj-set-vintage-madder-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Tera Short PJ Set Vintage Madder"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Tera Short PJ Set Vintage Madder"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="305" aria-label="Add size S to cart" >S</button><button type="button" data-add="306" aria-label="Add size M to cart" >M</button><button type="button" data-add="307" aria-label="Add size L to cart" >L</button><button type="button" data-add="308" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="309" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="310" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/tera-short-pj-set-vintage-madder">
+    <strong>Tera Short PJ Set Vintage Madder</strong>
+    $56.25 <s><span class="visually-hidden">Regular price </span>$75</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/tera-short-pj-set-periwinkle-blue" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/tera-short-pj-set-periwinkle-blue.jpg" alt="" loading="lazy" ><img src="photos-3/tera-short-pj-set-periwinkle-blue-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Tera Short PJ Set Periwinkle Blue"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Tera Short PJ Set Periwinkle Blue"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="311" aria-label="Add size S to cart" >S</button><button type="button" data-add="312" aria-label="Add size M to cart" >M</button><button type="button" data-add="313" aria-label="Add size L to cart" >L</button><button type="button" data-add="314" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="315" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="316" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/tera-short-pj-set-periwinkle-blue">
+    <strong>Tera Short PJ Set Periwinkle Blue</strong>
+    $56.25 <s><span class="visually-hidden">Regular price </span>$75</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/tera-short-pj-set-peacock-feather" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/tera-short-pj-set-peacock-feather.jpg" alt="" loading="lazy" ><img src="photos-3/tera-short-pj-set-peacock-feather-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Tera Short PJ Set Peacock Feather"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Tera Short PJ Set Peacock Feather"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="317" aria-label="Add size S to cart" >S</button><button type="button" data-add="318" aria-label="Add size M to cart" >M</button><button type="button" data-add="319" aria-label="Add size L to cart" >L</button><button type="button" data-add="320" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="321" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="322" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/tera-short-pj-set-peacock-feather">
+    <strong>Tera Short PJ Set Peacock Feather</strong>
+    $56.25 <s><span class="visually-hidden">Regular price </span>$75</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/tera-short-pj-set-iranian-floral" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/tera-short-pj-set-iranian-floral.jpg" alt="" loading="lazy" ><img src="photos-3/tera-short-pj-set-iranian-floral-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Tera Short PJ Set Iranian Floral"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Tera Short PJ Set Iranian Floral"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="323" aria-label="Add size S to cart" >S</button><button type="button" data-add="324" aria-label="Add size M to cart" >M</button><button type="button" data-add="325" aria-label="Add size L to cart" >L</button><button type="button" data-add="326" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="327" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="328" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/tera-short-pj-set-iranian-floral">
+    <strong>Tera Short PJ Set Iranian Floral</strong>
+    $56.25 <s><span class="visually-hidden">Regular price </span>$75</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/tera-short-pj-set-monsoon-meadow" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/tera-short-pj-set-monsoon-meadow.jpg" alt="" loading="lazy" ><img src="photos-3/tera-short-pj-set-monsoon-meadow-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Tera Short PJ Set Monsoon Meadow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Tera Short PJ Set Monsoon Meadow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="329" aria-label="Add size S to cart" >S</button><button type="button" data-add="330" aria-label="Add size M to cart" >M</button><button type="button" data-add="331" aria-label="Add size L to cart" >L</button><button type="button" data-add="332" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="333" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="334" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/tera-short-pj-set-monsoon-meadow">
+    <strong>Tera Short PJ Set Monsoon Meadow</strong>
+    $56.25 <s><span class="visually-hidden">Regular price </span>$75</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/tera-short-pj-set-lime-green" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/tera-short-pj-set-lime-green.jpg" alt="" loading="lazy" ><img src="photos-3/tera-short-pj-set-lime-green-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Tera Short PJ Set Lime Green"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Tera Short PJ Set Lime Green"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button type="button" data-add="335" aria-label="Add size S to cart" >S</button><button type="button" data-add="336" aria-label="Add size M to cart" >M</button><button type="button" data-add="337" aria-label="Add size L to cart" >L</button><button type="button" data-add="338" aria-label="Add size Xl to cart" >Xl</button><button type="button" data-add="339" aria-label="Add size 2Xl to cart" >2Xl</button><button type="button" data-add="340" aria-label="Add size 3XL to cart" >3XL</button></div></div>
+  <a class="bs-card__info" href="#p/tera-short-pj-set-lime-green">
+    <strong>Tera Short PJ Set Lime Green</strong>
+    $56.25 <s><span class="visually-hidden">Regular price </span>$75</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li></ul>
+      <button class="bs-next bs-next--prev" type="button" aria-label="Previous products" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+      <button class="bs-next" type="button" aria-label="More products" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+    </bs-rail></div>
+
+</section><section class="shopify-section"><div class="bs bs-list">
+  <div class="bs-list__head">
+    <h2>One of one Kantha jackets</h2><a class="bs-view" href="#c/kantha-jacket">View all<span class="visually-hidden"> Kantha jackets</span></a></div><bs-rail class="bs-railbox" style="display: block">
+      <ul class="bs-rail"><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/the-wild-tropics-kantha-jacket-one-of-one" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/the-wild-tropics-kantha-jacket-one-of-one.jpg" alt="" loading="lazy" ><img src="photos-3/the-wild-tropics-kantha-jacket-one-of-one-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of The Wild Tropics Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of The Wild Tropics Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="225" aria-label="Add The Wild Tropics Kantha Jacket - One of One to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/the-wild-tropics-kantha-jacket-one-of-one">
+    <strong>The Wild Tropics Kantha Jacket - One of One</strong>
+    $180</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/the-color-pop-kantha-jacket-one-of-one" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/the-color-pop-kantha-jacket-one-of-one.jpg" alt="" loading="lazy" ><img src="photos-3/the-color-pop-kantha-jacket-one-of-one-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of The Color Pop Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of The Color Pop Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="226" aria-label="Add The Color Pop Kantha Jacket - One of One to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/the-color-pop-kantha-jacket-one-of-one">
+    <strong>The Color Pop Kantha Jacket - One of One</strong>
+    $180</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/the-pink-fiesta-kantha-jacket-one-of-one" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/the-pink-fiesta-kantha-jacket-one-of-one.jpg" alt="" loading="lazy" ><img src="photos-3/the-pink-fiesta-kantha-jacket-one-of-one-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of The Pink Fiesta Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of The Pink Fiesta Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="227" aria-label="Add The Pink Fiesta Kantha Jacket - One of One to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/the-pink-fiesta-kantha-jacket-one-of-one">
+    <strong>The Pink Fiesta Kantha Jacket - One of One</strong>
+    $180</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/the-sunset-bloom-kantha-jacket-one-of-one" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/the-sunset-bloom-kantha-jacket-one-of-one.jpg" alt="" loading="lazy" ><img src="photos-3/the-sunset-bloom-kantha-jacket-one-of-one-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of The Sunset Bloom Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of The Sunset Bloom Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="228" aria-label="Add The Sunset Bloom Kantha Jacket - One of One to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/the-sunset-bloom-kantha-jacket-one-of-one">
+    <strong>The Sunset Bloom Kantha Jacket - One of One</strong>
+    $180</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/the-pastel-garden-kantha-jacket-one-of-one" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/the-pastel-garden-kantha-jacket-one-of-one.jpg" alt="" loading="lazy" ><img src="photos-3/the-pastel-garden-kantha-jacket-one-of-one-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of The Pastel Garden Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of The Pastel Garden Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="229" aria-label="Add The Pastel Garden Kantha Jacket - One of One to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/the-pastel-garden-kantha-jacket-one-of-one">
+    <strong>The Pastel Garden Kantha Jacket - One of One</strong>
+    $180</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/the-sunlit-meadow-kantha-jacket-one-of-one" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/the-sunlit-meadow-kantha-jacket-one-of-one.jpg" alt="" loading="lazy" ><img src="photos-3/the-sunlit-meadow-kantha-jacket-one-of-one-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of The Sunlit Meadow Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of The Sunlit Meadow Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="230" aria-label="Add The Sunlit Meadow Kantha Jacket - One of One to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/the-sunlit-meadow-kantha-jacket-one-of-one">
+    <strong>The Sunlit Meadow Kantha Jacket - One of One</strong>
+    $180</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/the-wild-mosaic-kantha-jacket-one-of-one" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/the-wild-mosaic-kantha-jacket-one-of-one.jpg" alt="" loading="lazy" ><img src="photos-3/the-wild-mosaic-kantha-jacket-one-of-one-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of The Wild Mosaic Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of The Wild Mosaic Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="231" aria-label="Add The Wild Mosaic Kantha Jacket - One of One to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/the-wild-mosaic-kantha-jacket-one-of-one">
+    <strong>The Wild Mosaic Kantha Jacket - One of One</strong>
+    $180</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/wildflower-bloom-kantha-jacket-one-of-one" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-3/wildflower-bloom-kantha-jacket-one-of-one.jpg" alt="" loading="lazy" ><img src="photos-3/wildflower-bloom-kantha-jacket-one-of-one-2.jpg" alt="" loading="lazy" ></span></a><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Wildflower Bloom Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Wildflower Bloom Kantha Jacket - One of One"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="232" aria-label="Add Wildflower Bloom Kantha Jacket - One of One to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/wildflower-bloom-kantha-jacket-one-of-one">
+    <strong>Wildflower Bloom Kantha Jacket - One of One</strong>
+    $180</a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li></ul>
+      <button class="bs-next bs-next--prev" type="button" aria-label="Previous products" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+      <button class="bs-next" type="button" aria-label="More products" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+    </bs-rail></div>
+
+</section><section class="shopify-section">
+
+<bs-reviews class="bs bs-rev" style="display: block">
+  <div class="bs-rev__head"><p>Reviews</p><h2>Worn and loved</h2>
+  </div>
+  <div class="bs-rev__view">
+    <button class="bs-rev__btn bs-rev__btn--prev" type="button" aria-label="Previous review"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+    <button class="bs-rev__btn bs-rev__btn--next" type="button" aria-label="Next review"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+    <div class="bs-rev__track"><figure class="bs-revcard" >
+          <div class="bs-revcard__pic"><div class="bs-cover"><img src="photos-2/paloma-dress-saffron-earth.jpg" alt="Paloma Dress Saffron Earth" loading="lazy" style="object-position: 50% 20%; transform-origin: 50% 20%; transform: scale(1);">
+</div></div>
+          <div class="bs-revcard__body">
+            <blockquote>“Beautiful dress, and I love the added scarf and little purse.”</blockquote>
+            <figcaption>Verified customer<br><a href="#p/paloma-dress-saffron-earth">Paloma Dress Saffron Earth</a></figcaption>
+          </div>
+        </figure><figure class="bs-revcard" >
+          <div class="bs-revcard__pic"><div class="bs-cover"><img src="photos-1/everywhere-tote-in-sunlit-garden.jpg" alt="Everywhere Tote in Sunlit Garden" loading="lazy" style="object-position: 50% 20%; transform-origin: 50% 20%; transform: scale(1);">
+</div></div>
+          <div class="bs-revcard__body">
+            <blockquote>“Good quality and enough space to carry my daily stuff.”</blockquote>
+            <figcaption>Yukiko<br><a href="#p/everywhere-tote-in-sunlit-garden">Everywhere Tote in Sunlit Garden</a></figcaption>
+          </div>
+        </figure><figure class="bs-revcard" >
+          <div class="bs-revcard__pic"><div class="bs-cover"><img src="photos-2/luna-pj-set-indigo-floret.jpg" alt="Luna PJ Set Indigo Floret" loading="lazy" style="object-position: 50% 20%; transform-origin: 50% 20%; transform: scale(1);">
+</div></div>
+          <div class="bs-revcard__body">
+            <blockquote>“It’s beautiful and I love it, but I feel it’s a bit small. I wish I’d sized up.”</blockquote>
+            <figcaption>Jamie M., verified<br><a href="#p/luna-pj-set-indigo-floret">Luna PJ Set Indigo Floret</a></figcaption>
+          </div>
+        </figure></div>
+  </div>
+</bs-reviews>
+
+</section><section class="shopify-section"><div class="bs bs-list">
+  <div class="bs-list__head">
+    <h2>Tote bags</h2><a class="bs-view" href="#c/tote-bags">View all<span class="visually-hidden"> Tote bags</span></a></div><bs-rail class="bs-railbox" style="display: block">
+      <ul class="bs-rail"><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/everywhere-tote-in-garden-parade" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/everywhere-tote-in-garden-parade.jpg" alt="" loading="lazy" ><img src="photos-1/everywhere-tote-in-garden-parade-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Everywhere Tote in Garden Parade"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Everywhere Tote in Garden Parade"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="341" aria-label="Add Everywhere Tote in Garden Parade to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/everywhere-tote-in-garden-parade">
+    <strong>Everywhere Tote in Garden Parade</strong>
+    $52.50 <s><span class="visually-hidden">Regular price </span>$60</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/everywhere-tote-in-pink-botanica" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/everywhere-tote-in-pink-botanica.jpg" alt="" loading="lazy" ><img src="photos-1/everywhere-tote-in-pink-botanica-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Everywhere Tote in Pink Botanica"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Everywhere Tote in Pink Botanica"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="342" aria-label="Add Everywhere Tote in Pink Botanica to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/everywhere-tote-in-pink-botanica">
+    <strong>Everywhere Tote in Pink Botanica</strong>
+    $52.50 <s><span class="visually-hidden">Regular price </span>$60</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/everywhere-tote-in-emerald-garden" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/everywhere-tote-in-emerald-garden.jpg" alt="" loading="lazy" ><img src="photos-1/everywhere-tote-in-emerald-garden-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Everywhere Tote in Emerald Garden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Everywhere Tote in Emerald Garden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="343" aria-label="Add Everywhere Tote in Emerald Garden to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/everywhere-tote-in-emerald-garden">
+    <strong>Everywhere Tote in Emerald Garden</strong>
+    $52.50 <s><span class="visually-hidden">Regular price </span>$60</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/everywhere-tote-in-bluebell" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/everywhere-tote-in-bluebell.jpg" alt="" loading="lazy" ><img src="photos-1/everywhere-tote-in-bluebell-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Everywhere Tote in Bluebell"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Everywhere Tote in Bluebell"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="344" aria-label="Add Everywhere Tote in Bluebell to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/everywhere-tote-in-bluebell">
+    <strong>Everywhere Tote in Bluebell</strong>
+    $52.50 <s><span class="visually-hidden">Regular price </span>$60</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li><li><bs-card class="bs-card">
+  <div class="bs-card__box">
+    <a class="bs-cover" href="#p/everywhere-tote-in-sunlit-garden" tabindex="-1" aria-hidden="true"><span class="bs-card__strip"><img src="photos-1/everywhere-tote-in-sunlit-garden.jpg" alt="" loading="lazy" ><img src="photos-1/everywhere-tote-in-sunlit-garden-2.jpg" alt="" loading="lazy" ></span></a><span class="bs-pill">Sale</span><button class="bs-round bs-round--prev" type="button" aria-label="Previous photo of Everywhere Tote in Sunlit Garden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="bs-round bs-round--next" type="button" aria-label="Next photo of Everywhere Tote in Sunlit Garden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button><div class="bs-sizes"><button class="bs-wide" type="button" data-add="345" aria-label="Add Everywhere Tote in Sunlit Garden to cart">Add to cart</button></div></div>
+  <a class="bs-card__info" href="#p/everywhere-tote-in-sunlit-garden">
+    <strong>Everywhere Tote in Sunlit Garden</strong>
+    $52.50 <s><span class="visually-hidden">Regular price </span>$60</s></a>
+  <span class="bs-card__msg" role="status"></span>
+</bs-card>
+</li></ul>
+      <button class="bs-next bs-next--prev" type="button" aria-label="Previous products" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+      <button class="bs-next" type="button" aria-label="More products" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+    </bs-rail></div>
+
+</section><section class="shopify-section"><bs-categories class="bs bs-cat">
+    <div class="bs-cat__nav"><a class="bs-cat__item" href="#c/dresses">Dresses</a><a class="bs-cat__item" href="#c/quilted-jackets">Jackets</a><a class="bs-cat__item" href="#c/all-new-pj-set">Lounge &amp; PJ sets</a><a class="bs-glass" href="#c/dresses"><span class="bs-roll"><span>Shop now</span><span aria-hidden="true">Shop now</span></span></a>
+      <div class="bs-cat__bar" aria-hidden="true"><span data-now>1</span><i></i><span>3</span></div>
+    </div>
+    <div class="bs-cat__panels"><div class="bs-cat__panel" ><div class="bs-cover"><img src="photos-1/c1.jpg" alt="Noor Dress - Barisa Crimson" loading="lazy" style="object-position:62% 25%">
+</div></div><div class="bs-cat__panel" ><div class="bs-cover"><img src="photos-3/wide1.jpg" alt="Coco Jacket – Verdant Flora" loading="lazy" style="object-position:62% 25%">
+</div></div><div class="bs-cat__panel" ><div class="bs-cover"><img src="photos-1/c3.jpg" alt="Luna PJ Set Vintage Madder" loading="lazy" style="object-position:62% 25%">
+</div></div></div>
+  </bs-categories></section><section class="shopify-section">
+
+<div class="bs bs-faq">
+  <div class="bs-faq__head">
+    <h2>FAQs</h2><p>Answers to what people ask us most.</p><p>Still have questions? <a href="#x">Contact us</a></p></div>
+  <div><details >
+        <summary>How long does delivery take?</summary>
+        <div class="bs-faq__a"><div><p>Orders are processed in 1–2 business days. Delivery within the United States usually takes 7–10 business days after that.</p></div></div>
+      </details><details >
+        <summary>Can I return something?</summary>
+        <div class="bs-faq__a"><div><p>Yes. You have 30 days after your order arrives to ask for a return. Items must be unworn, with their tags and packaging. Return shipping is paid by the customer.</p></div></div>
+      </details><details >
+        <summary>Will I pay customs or duties?</summary>
+        <div class="bs-faq__a"><div><p>No. No extra customs duties or import charges are collected when your order is delivered.</p></div></div>
+      </details><details >
+        <summary>Are the jackets really reversible?</summary>
+        <div class="bs-faq__a"><div><p>Yes. Our quilted cotton jackets have a different print on each side, so you can wear them both ways.</p></div></div>
+      </details><details >
+        <summary>What if my order arrives damaged?</summary>
+        <div class="bs-faq__a"><div><p>Check your order when it arrives and contact us as soon as you can if anything is damaged, faulty or not what you ordered. We’ll review it and arrange a suitable solution.</p></div></div>
+      </details></div>
+</div>
+
+</section><section class="shopify-section"><div class="bs bs-ticker bs-ticker--large" style="--bs-bg: #8a1220; --bs-speed: 40s;">
+    <div class="bs-ticker__track"><ul ><li >Free shipping over $99  |  30-day returns</li><li aria-hidden="true">Free shipping over $99  |  30-day returns</li><li aria-hidden="true">Free shipping over $99  |  30-day returns</li><li aria-hidden="true">Free shipping over $99  |  30-day returns</li></ul><ul aria-hidden="true"><li >Free shipping over $99  |  30-day returns</li><li aria-hidden="true">Free shipping over $99  |  30-day returns</li><li aria-hidden="true">Free shipping over $99  |  30-day returns</li><li aria-hidden="true">Free shipping over $99  |  30-day returns</li></ul></div>
+  </div></section></main>
+<section class="shopify-section">
+
+<footer class="bs bs-foot bs-foot--reveal">
+  <div class="bs-foot__cols">
+    <div>
+      <h2>Stay in touch</h2>
+      <p>Be first to see new prints.</p><form data-customer><input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="bs-foot__form">
+          <label class="visually-hidden" for="bs-email-foot">Email address</label>
+          <input id="bs-email-foot" type="email" name="contact[email]" placeholder="Email address" autocomplete="email" required>
+          <button type="submit">Subscribe</button>
+        </div></form><p>Made for <bs-cycle class="bs-cycle"><span>slow mornings.</span><span>weekends away.</span><span>every day.</span></bs-cycle></p></div><div >
+        <h2>Shop</h2>
+        <ul><li><a href="#c/new-arrivals">New arrivals</a></li><li><a href="#c/dresses">Dresses</a></li><li><a href="#c/all-new-pj-set">Lounge wear</a></li><li><a href="#c/jackets">Jackets</a></li><li><a href="#c/tote-bags">Tote bags</a></li></ul>
+      </div><div >
+        <h2>Help</h2>
+        <ul><li><a href="#x">Shipping policy</a></li><li><a href="#x">Refund policy</a></li><li><a href="#x">Contact us</a></li></ul>
+      </div><div >
+        <h2>Blando</h2>
+        <ul><li><a href="#x">Our story</a></li><li><a href="#x">Privacy policy</a></li><li><a href="#x">Terms of service</a></li></ul>
+      </div></div>
+  <div class="bs-foot__base"><span>&copy; 2026 Blando Studiio</span></div>
+  <a class="bs-foot__name" href="#home" aria-label="Blando Studiio"><img src="photos-2/logo.png" alt="" loading="lazy" ></a>
+</footer>
+
+</section>
+<div class="pv-t" role="status"></div>
+<script src="pages.js"></script>
+<script>{
+const main=document.getElementById('MainContent'),home=main.innerHTML,head=document.querySelector('.section-header'),toast=document.querySelector('.pv-t');let cur='home',tt,n=0;
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)};
+const bub=document.querySelector('.bub');
+window.bsPreviewAdd=()=>new Promise(r=>setTimeout(()=>{bub.textContent=++n;bub.hidden=false;r()},500));
+window.bsPreviewSort=el=>{const v=el.querySelector('select').value,ul=main.querySelector('.bs-grid');const li=[...ul.children];li.forEach((x,i)=>x.o??=i);const pr=x=>parseFloat(x.querySelector('.bs-card__info').textContent.split('$')[1]),ti=x=>x.querySelector('strong').textContent;li.sort((a,b)=>v==='manual'?a.o-b.o:v==='title-ascending'?ti(a).localeCompare(ti(b)):(pr(a)-pr(b))*(v==='price-ascending'?1:-1)||a.o-b.o);ul.append(...li)};
+const size=()=>document.documentElement.style.setProperty('--header-height',head.offsetHeight+'px');size();addEventListener('resize',size);
+const scrolled=()=>head.classList.toggle('scrolled-past-header',scrollY>60);addEventListener('scroll',scrolled,{passive:true});
+const page=k=>{const[a,h]=k.split('/');const x=a==='c'?BP.c[h]:a==='p'?BP.p[h]:0;return x&&x.replace(/<!--([a-z0-9-]+)-->/g,(m,q)=>BP.cards[q])};
+if('scrollRestoration'in history)history.scrollRestoration='manual';const pos={};
+let clicked=false;
+const route=()=>{let k=location.hash.slice(1)||'home';if(k==='x')return;let x=page(k);if(!x)k='home';if(k!==cur){main.innerHTML=x||home;cur=k;window.blandoStudioStart?.(main);scrollTo(0,clicked?0:pos[k]||0)}clicked=false;document.querySelectorAll('.pv a').forEach(a=>{const t=a.hash.slice(1);(t===k||(t[0]==='p'&&k[0]==='p'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrolled()};
+addEventListener('hashchange',route);route();
+document.addEventListener('click',x=>{const a=x.target.closest('a[href^="#"]');if(!a){if(x.target.closest('.header__icon--search,.header__icon--cart'))say('Search and the cart page work in the real store');return}pos[cur]=scrollY;if(a.hash==='#x'){x.preventDefault();say('This page isn’t part of the preview')}else if(a.hash===(location.hash||'#home'))scrollTo({top:0,behavior:'smooth'});else clicked=true},true);
+document.addEventListener('submit',x=>{if(x.target.matches('[data-customer]')){x.preventDefault();x.target.querySelector('button').textContent='Preview only'}});
+const dr=document.getElementById('dr'),shut=()=>{dr.classList.remove('menu-opening');setTimeout(()=>dr.open=false,400)};
+dr.querySelector('summary').addEventListener('click',x=>{x.preventDefault();if(dr.open)return shut();dr.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>dr.classList.add('menu-opening')))});dr.addEventListener('click',x=>{if(x.target.closest('a'))shut()});
+}</script>
+<script src="blando-studio.js"></script>
+</body></html>
